@@ -297,6 +297,38 @@
 </style>
 </head>
 <body>
+  <div id="ws-countdown" style="background:linear-gradient(90deg,#0B2545,#0F5FA8);color:#fff;text-align:center;padding:14px 12px;font-family:Arial,Helvetica,sans-serif;">
+  <div id="ws-cd-msg" style="font-size:15px;font-weight:bold;margin-bottom:8px;">Water Splash is Saturday 19 December. Get your ticket before it's too late!</div>
+  <div id="ws-cd-units" style="display:flex;justify-content:center;gap:10px;">
+    <div style="min-width:58px;"><div id="ws-cd-d" style="font-size:26px;font-weight:bold;color:#FFD23F;">--</div><div style="font-size:11px;letter-spacing:1px;">DAYS</div></div>
+    <div style="min-width:58px;"><div id="ws-cd-h" style="font-size:26px;font-weight:bold;color:#FFD23F;">--</div><div style="font-size:11px;letter-spacing:1px;">HOURS</div></div>
+    <div style="min-width:58px;"><div id="ws-cd-m" style="font-size:26px;font-weight:bold;color:#FFD23F;">--</div><div style="font-size:11px;letter-spacing:1px;">MINS</div></div>
+    <div style="min-width:58px;"><div id="ws-cd-s" style="font-size:26px;font-weight:bold;color:#FFD23F;">--</div><div style="font-size:11px;letter-spacing:1px;">SECS</div></div>
+  </div>
+</div>
+<script>
+(function () {
+  var target = new Date("2026-12-19T00:00:00+01:00").getTime();
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var timer;
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      document.getElementById("ws-cd-units").style.display = "none";
+      document.getElementById("ws-cd-msg").textContent = "It's Water Splash day! See you at Paddington Mini Stadium.";
+      clearInterval(timer);
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    document.getElementById("ws-cd-d").textContent = pad(Math.floor(s / 86400));
+    document.getElementById("ws-cd-h").textContent = pad(Math.floor((s % 86400) / 3600));
+    document.getElementById("ws-cd-m").textContent = pad(Math.floor((s % 3600) / 60));
+    document.getElementById("ws-cd-s").textContent = pad(s % 60);
+  }
+  tick();
+  timer = setInterval(tick, 1000);
+})();
+</script>
 
 <div class="bubbles" id="bubbles"></div>
 
